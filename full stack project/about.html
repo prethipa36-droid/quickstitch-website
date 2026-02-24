@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About - QuickStitch</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: #f4f4f4;
+    text-align: center;
+}
+
+nav {
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 60px 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Slider Styling */
+.slider {
+    margin-top: 40px;
+}
+
+.slider img {
+    width: 300px;
+    height: 300px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: 0.5s;
+}
+
+.buttons {
+    margin-top: 15px;
+}
+
+button {
+    padding: 8px 15px;
+    font-size: 18px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+    background: #ff416c;
+    color: white;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #ff4b2b;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    <a href="new.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="home1.html">Book Service</a>
+</nav>
+
+<div class="container">
+    <h1>About QuickStitch</h1>
+    <p>
+        QuickStitch is a modern tailoring service platform designed 
+        to make stitching simple and convenient.
+    </p>
+    <p>
+        We provide blouse stitching, chudidhar, lehenga, and repair services 
+        with quality and timely delivery.
+    </p>
+
+    <!-- Image Slider -->
+    <div class="slider">
+        <img id="slideImage" src="images/OIP.webp" alt="Tailoring">
+
+        <div class="buttons">
+            <button onclick="prevSlide()">❮</button>
+            <button onclick="nextSlide()">❯</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+var images = [
+    "images/OIP.webp",
+    "images/PREE.webp",
+    "images/OIPP.webp",
+    "images/pre.webp"
+];
+
+var index = 0;
+
+function nextSlide() {
+    index++;
+    if(index >= images.length) {
+        index = 0;
+    }
+    document.getElementById("slideImage").src = images[index];
+}
+
+function prevSlide() {
+    index--;
+    if(index < 0) {
+        index = images.length - 1;
+    }
+    document.getElementById("slideImage").src = images[index];
+}
+</script>
+
+</body>
+</html>

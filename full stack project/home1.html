@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>QuickStitch - Book Service</title>
+
+<style>
+<style>
+<style>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(to right, #fdfbfb, #ebedee);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* HEADER */
+header {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: white;
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+}
+
+/* MAIN CARD */
+.container {
+    width: 90%;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    color: #333;
+}
+
+/* INPUTS */
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    background: #f9f9f9;
+    color: #333;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #ff416c;
+    box-shadow: 0 0 5px rgba(255,65,108,0.4);
+    outline: none;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* ERROR */
+.error {
+    color: red;
+    font-size: 14px;
+}
+
+/* Titles */
+h2, h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+nav {
+    width: 100%;
+    background: #ff416c;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}	
+</style>
+</style>
+</style>
+</style>
+</head>
+
+<body>
+
+
+<header>
+<h1>QuickStitch 🧵</h1>
+</header>
+<nav>
+    
+    <a href="new.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="home1.html">Book Service</a>
+</nav>
+
+
+<div class="container">
+
+<h2>Book Your Service</h2>
+
+<select id="service" onchange="showFields()">
+<option value="">Choose Service</option>
+<option value="Blouse">Blouse</option>
+<option value="Chudidhar">Chudidhar</option>
+<option value="Lehenga">Lehenga</option>
+<option value="Tear Repair">Tear Repair</option>
+</select>
+
+<div id="measurementSection"></div>
+
+<input type="date" id="date">
+<div id="dateError" class="error"></div>
+
+<input type="text" id="name" placeholder="Full Name">
+<input type="tel" id="phone" placeholder="Phone Number">
+<textarea id="address" placeholder="Address"></textarea>
+
+<button onclick="submitOrder()">Proceed</button>
+
+</div>
+
+<script>
+
+// PAST DATE RESTRICTION
+function validateDate() {
+    var selected = document.getElementById("date").value;
+    var selectedDate = new Date(selected);
+    var today = new Date();
+    today.setHours(0,0,0,0);
+
+    if(selectedDate < today) {
+        document.getElementById("dateError").innerHTML =
+        "⚠ Delivery date cannot be in the past!";
+        return false;
+    } else {
+        document.getElementById("dateError").innerHTML = "";
+        return true;
+    }
+}
+
+document.getElementById("date").addEventListener("change", validateDate);
+
+
+// DYNAMIC FIELDS
+function showFields() {
+
+var service = document.getElementById("service").value;
+var section = document.getElementById("measurementSection");
+
+section.innerHTML = "";
+
+if(service == "Blouse") {
+    section.innerHTML =
+    "<h3>Blouse Measurements</h3>" +
+    "<input type='number' id='chest' placeholder='Chest'>" +
+    "<input type='number' id='hand' placeholder='Hand Length'>" +
+    "<label>Upload Model Photo:</label>" +
+    "<input type='file' id='modelPhoto'>";
+}
+
+else if(service == "Chudidhar") {
+    section.innerHTML =
+    "<h3>Chudidhar Measurements</h3>" +
+    "<input type='number' id='length' placeholder='Dress Length'>" +
+    "<input type='number' id='chest' placeholder='Chest'>" +
+    "<input type='number' id='hand' placeholder='Hand Length'>" +
+    "<input type='number' id='waist' placeholder='Waist'>";
+}
+
+else if(service == "Tear Repair") {
+    section.innerHTML =
+    "<h3>Tear Details</h3>" +
+    "<input type='text' id='tearLocation' placeholder='Where is the tear?'>";
+}
+
+else if(service == "Lehenga") {
+    section.innerHTML =
+    "<h3>Lehenga Measurements</h3>" +
+    "<input type='number' id='waist' placeholder='Waist'>" +
+    "<input type='number' id='length' placeholder='Length'>";
+}
+
+}
+
+
+// SUBMIT FUNCTION
+function submitOrder() {
+
+var service = document.getElementById("service").value;
+var name = document.getElementById("name").value;
+var phone = document.getElementById("phone").value;
+var address = document.getElementById("address").value;
+var date = document.getElementById("date").value;
+
+if(service=="" || name=="" || phone=="" || address=="" || date=="") {
+    alert("Please fill all required details!");
+    return;
+}
+
+if(!validateDate()) {
+    return;
+}
+
+var orderId = "QS" + Math.floor(Math.random()*100000);
+
+localStorage.setItem("orderId", orderId);
+localStorage.setItem("customerName", name);
+localStorage.setItem("service", service);
+
+window.location.href = "payment.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>QuickStitch Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #6a1b9a, #9c27b0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box {
+    background: white;
+    padding: 40px;
+    width: 320px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #6a1b9a;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #4a0072;
+}
+
+.toggle {
+    background: transparent;
+    color: #6a1b9a;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+        <h2>QuickStitch Login</h2>
+        <input type="text" id="loginUser" placeholder="Username">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <button class="toggle" onclick="showSignup()">
+            Don't have an account? Sign Up
+        </button>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" style="display:none;">
+        <h2>Create Account</h2>
+        <input type="text" id="signupUser" placeholder="Username">
+        <input type="password" id="signupPass" placeholder="Password">
+        <button onclick="signup()">Sign Up</button>
+        <button class="toggle" onclick="showLogin()">
+            Already have an account? Login
+        </button>
+    </div>
+
+</div>
+
+<script>
+function showSignup() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("signupForm").style.display = "block";
+}
+
+function showLogin() {
+    document.getElementById("signupForm").style.display = "none";
+    document.getElementById("loginForm").style.display = "block";
+}
+
+function signup() {
+    var user = document.getElementById("signupUser").value;
+    var pass = document.getElementById("signupPass").value;
+
+    if(user=="" || pass=="") {
+        alert("Fill all fields!");
+        return;
+    }
+
+    localStorage.setItem("qsUser", user);
+    localStorage.setItem("qsPass", pass);
+
+    alert("Account Created Successfully!");
+    showLogin();
+}
+
+function login() {
+    var user = document.getElementById("loginUser").value;
+    var pass = document.getElementById("loginPass").value;
+
+    var savedUser = localStorage.getItem("qsUser");
+    var savedPass = localStorage.getItem("qsPass");
+
+    if(user === savedUser && pass === savedPass) {
+        alert("Login Successful!");
+        window.location.href = "new.html";
+    } else {
+        alert("Invalid Username or Password!");
+    }
+}
+</script>
+
+</body>
+</html>
